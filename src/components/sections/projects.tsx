@@ -1,236 +1,189 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Github, ExternalLink, X, Star, ArrowUpRight } from "lucide-react";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { ArrowLeft, ArrowUpRight, ArrowRight, Github, X } from "lucide-react";
 import { PROJECTS, type Project } from "@/lib/data";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { Reveal } from "@/components/shared/reveal";
-import { TiltCard } from "@/components/shared/tilt-card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 
-function ProjectCard({
-  project,
-  onOpen,
-}: {
-  project: Project;
-  onOpen: (p: Project) => void;
-}) {
+function Preview({ project }: { project: Project }) {
   return (
-    <TiltCard
-      className="h-full cursor-pointer"
-      glareColor={`${project.accent}30`}
-    >
-      <div
-        onClick={() => onOpen(project)}
-        data-cursor="hover"
-        className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md transition-colors hover:border-white/20"
-      >
-        {/* Accent glow */}
-        <div
-          className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-40 blur-3xl transition-opacity group-hover:opacity-70"
-          style={{ background: project.accent }}
-        />
-
-        <div className="flex items-start justify-between" style={{ transform: "translateZ(30px)" }}>
-          <div
-            className="flex h-12 w-12 items-center justify-center rounded-xl font-display text-lg font-bold"
-            style={{
-              backgroundColor: `${project.accent}22`,
-              color: project.accent,
-              boxShadow: `0 0 18px ${project.accent}40`,
-            }}
-          >
-            {project.title.charAt(0)}
-          </div>
-          {project.featured && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-yellow-400/30 bg-yellow-400/10 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-yellow-300">
-              <Star className="h-3 w-3" /> Featured
-            </span>
-          )}
-        </div>
-
-        <h3
-          className="mt-5 font-display text-xl font-bold text-white"
-          style={{ transform: "translateZ(24px)" }}
-        >
-          {project.title}
-        </h3>
-        <p className="mt-1 text-sm text-neon-cyan/80">{project.tagline}</p>
-        <p className="mt-3 line-clamp-3 flex-1 text-sm text-foreground/55">
-          {project.description}
-        </p>
-
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {project.tech.slice(0, 4).map((t) => (
-            <Badge key={t} className="text-[10px]">
-              {t}
-            </Badge>
-          ))}
-          {project.tech.length > 4 && (
-            <Badge className="text-[10px]">+{project.tech.length - 4}</Badge>
-          )}
-        </div>
-
-        <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-4">
-          <span className="text-xs font-medium text-foreground/50">
-            View details
-          </span>
-          <ArrowUpRight className="h-4 w-4 text-neon-cyan transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </div>
-      </div>
-    </TiltCard>
+    <span className={"preview " + project.id}>
+      <Image
+        src={"/projects/" + project.id + ".webp"}
+        alt=""
+        width={1280}
+        height={680}
+        sizes="(max-width: 740px) 90vw, (max-width: 1370px) 43vw, 600px"
+      />
+    </span>
   );
 }
 
-function ProjectModal({
-  project,
-  onClose,
-}: {
-  project: Project | null;
-  onClose: () => void;
-}) {
-  useEffect(() => {
-    if (project) {
-      document.body.style.overflow = "hidden";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [project]);
-
+function Details({ project }: { project: Project }) {
   return (
-    <AnimatePresence>
-      {project && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
-        >
-          <div className="absolute inset-0 bg-space/80 backdrop-blur-md" />
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.95, opacity: 0, y: 20 }}
-            transition={{ type: "spring", stiffness: 260, damping: 26 }}
-            onClick={(e) => e.stopPropagation()}
-            className="neon-border glass-strong relative z-10 max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-8"
-          >
-            <button
-              onClick={onClose}
-              aria-label="Close"
-              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full glass text-foreground/70 hover:text-neon-cyan"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            <div
-              className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl font-display text-2xl font-bold"
-              style={{
-                backgroundColor: `${project.accent}22`,
-                color: project.accent,
-                boxShadow: `0 0 24px ${project.accent}55`,
-              }}
-            >
-              {project.title.charAt(0)}
-            </div>
-
-            <h3 className="font-display text-3xl font-bold text-white">
-              {project.title}
-            </h3>
-            <p className="mt-1 text-neon-cyan">{project.tagline}</p>
-            <p className="mt-4 text-foreground/70">{project.description}</p>
-
-            <h4 className="mt-6 font-mono text-xs uppercase tracking-widest text-foreground/40">
-              Highlights
-            </h4>
-            <ul className="mt-3 space-y-2">
-              {project.highlights.map((h) => (
-                <li key={h} className="flex items-start gap-2 text-sm text-foreground/70">
-                  <span
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                    style={{ background: project.accent }}
-                  />
-                  {h}
-                </li>
-              ))}
-            </ul>
-
-            <h4 className="mt-6 font-mono text-xs uppercase tracking-widest text-foreground/40">
-              Tech Stack
-            </h4>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {project.tech.map((t) => (
-                <Badge key={t} accent={project.accent}>
-                  {t}
-                </Badge>
-              ))}
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              {project.github && (
-                <a href={project.github} target="_blank" rel="noreferrer">
-                  <Button variant="outline">
-                    <Github className="h-4 w-4" /> Source
-                  </Button>
-                </a>
-              )}
-              {project.demo && (
-                <a href={project.demo} target="_blank" rel="noreferrer">
-                  <Button variant="gradient">
-                    <ExternalLink className="h-4 w-4" /> Live Demo
-                  </Button>
-                </a>
-              )}
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <>
+      {project.featured && <Preview project={project} />}
+      <div className="detail-content">
+        <h2 id="dialog-title">{project.title}</h2>
+        <p>{project.description}</p>
+        <ul className="list-disc pl-5 marker:text-blue-600">
+          {project.highlights.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+        <div className="tags">
+          {project.tech.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </div>
+        {(project.github || project.demo) && (
+          <div className="actions">
+            {project.demo && (
+              <a
+                className="pill primary"
+                href={project.demo}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Live demo <ArrowUpRight />
+              </a>
+            )}
+            {project.github && (
+              <a
+                className="pill"
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Github /> Source code
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </>
   );
 }
 
 export function Projects() {
+  const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState<Project | null>(null);
-  const featured = PROJECTS.filter((p) => p.featured);
-  const others = PROJECTS.filter((p) => !p.featured);
+  const [fromList, setFromList] = useState(false);
+  const listPosition = useRef(0);
+
+  function open(project: Project | null) {
+    setSelected(project);
+    setFromList(!project);
+    listPosition.current = 0;
+    dialog.current?.showModal();
+    if (dialog.current) dialog.current.scrollTop = 0;
+  }
+
+  function browse(project: Project | null) {
+    const box = dialog.current!;
+    if (project) listPosition.current = box.scrollTop;
+    const last = selected?.id;
+    setSelected(project);
+    requestAnimationFrame(() => {
+      box.scrollTop = project ? 0 : listPosition.current;
+      const target = box.querySelector<HTMLButtonElement>(
+        project ? ".back" : "#project-" + last,
+      );
+      target?.focus({ preventScroll: true });
+    });
+  }
 
   return (
-    <section id="projects" className="relative py-28 sm:py-36">
-      <div className="container">
-        <SectionHeading
-          eyebrow="Projects"
-          title="Things I've"
-          highlight="designed & shipped"
-          description="From emotion-aware music to autonomous research agents - click any card to dive in."
-        />
-
-        {/* Featured */}
-        <div className="perspective mt-16 grid gap-6 sm:grid-cols-2">
-          {featured.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.08}>
-              <ProjectCard project={p} onOpen={setSelected} />
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Others */}
-        <h3 className="mb-6 mt-20 text-center font-mono text-xs uppercase tracking-[0.3em] text-foreground/40">
-          More Builds
-        </h3>
-        <div className="perspective grid gap-6 md:grid-cols-3">
-          {others.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.08}>
-              <ProjectCard project={p} onOpen={setSelected} />
-            </Reveal>
-          ))}
-        </div>
+    <section
+      id="projects"
+      className="wrap block-section work"
+      aria-labelledby="work-title"
+    >
+      <div className="work-title">
+        <h2 id="work-title">
+          Selected projects<span>.</span>
+        </h2>
+        <button
+          className="text-link"
+          aria-haspopup="dialog"
+          onClick={() => open(null)}
+        >
+          All projects ({PROJECTS.length}) <ArrowRight />
+        </button>
       </div>
-
-      <ProjectModal project={selected} onClose={() => setSelected(null)} />
+      <div className="project-grid">
+        {PROJECTS.filter((p) => p.featured).map((p) => (
+          <button
+            key={p.id}
+            className="project"
+            aria-label={"View " + p.title}
+            aria-haspopup="dialog"
+            onClick={() => open(p)}
+          >
+            <Preview project={p} />
+            <span className="card-title">
+              {p.title}
+              <ArrowUpRight />
+            </span>
+            <span className="card-description">{p.tagline}</span>
+            <span className="tags">
+              {p.tech.slice(0, 3).map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </span>
+          </button>
+        ))}
+      </div>
+      <dialog
+        ref={dialog}
+        aria-labelledby="dialog-title"
+        onClick={(event) => {
+          if (event.target === dialog.current) dialog.current.close();
+        }}
+      >
+        <div className="dialog-inner">
+          <div className="dialog-bar">
+            {fromList && selected ? (
+              <button className="back text-link" onClick={() => browse(null)}>
+                <ArrowLeft /> All projects
+              </button>
+            ) : (
+              <span className="mono">
+                {selected ? "Project overview" : "Project index"}
+              </span>
+            )}
+            <button
+              className="close"
+              onClick={() => dialog.current?.close()}
+              aria-label="Close projects"
+            >
+              <X />
+            </button>
+          </div>
+          {selected ? (
+            <Details project={selected} />
+          ) : (
+            <div className="project-list">
+              <h2 id="dialog-title">
+                All projects <sup>{PROJECTS.length}</sup>
+              </h2>
+              {PROJECTS.map((p) => (
+                <button
+                  id={"project-" + p.id}
+                  key={p.id}
+                  onClick={() => browse(p)}
+                >
+                  <span>
+                    <b>{p.title}</b>
+                    <small>{p.tagline}</small>
+                  </span>
+                  <ArrowUpRight />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </dialog>
     </section>
   );
 }

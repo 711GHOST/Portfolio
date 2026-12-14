@@ -1,158 +1,44 @@
-# Shwetanshu Sood - Futuristic AI Portfolio
+# Shwetanshu Sood’s portfolio
 
-A world-class, Awwwards-grade portfolio for **Shwetanshu Sood** (AI Engineer · ML Engineer · Data Scientist · Full Stack Developer). Cyberpunk-premium aesthetic: full-screen 3D hero, skill galaxy, glowing TCS experience timeline, tilt project cards, animated counters and a terminal-style contact section.
+The site uses Next.js App Router, React, TypeScript, Tailwind CSS and Three.js. It serves the portfolio content and initial artwork as static files. The browser loads the interactive sculpture separately. Visitors can pause it or browse all three scenes as still images with reduced motion or without WebGL 2.
 
-Built with a clean, reusable component architecture and tuned for performance despite the heavy visuals.
+## Local development
 
----
+The project was tested with Node.js 24 and npm 11. From the repository root, run the following commands and open [localhost on port 3000](http://localhost:3000).
 
-## ✨ Tech Stack
-
-| Layer            | Tech                                                        |
-| ---------------- | ---------------------------------------------------------- |
-| Framework        | **Next.js 15** (App Router) + **React 19** + **TypeScript**|
-| Styling          | **Tailwind CSS** + custom design tokens + shadcn-style UI  |
-| Animation        | **Framer Motion** + **GSAP** (ScrollTrigger)               |
-| 3D               | **Three.js** + **React Three Fiber v9** + **drei v10**     |
-| Smooth scroll    | **Lenis** (wired into GSAP ticker)                         |
-| Icons            | **lucide-react**                                           |
-
-> ⚠️ **Version note:** Next.js 15's App Router requires **React 19**. React 19 in turn requires **React Three Fiber v9** and **drei v10**. Do not downgrade React to 18 - it causes a `ReactCurrentOwner` hydration crash.
-
----
-
-## 📁 Folder Structure
-
-```
-shwetanshu-portfolio/
-├── public/
-│   └── resume.txt                 # replace with your real resume.pdf
-├── src/
-│   ├── app/
-│   │   ├── globals.css            # design system: glass, neon, gradients, keyframes
-│   │   ├── layout.tsx             # fonts + metadata (SEO/OG)
-│   │   ├── page.tsx               # assembles all sections
-│   │   ├── error.tsx              # branded error boundary
-│   │   └── not-found.tsx          # branded 404
-│   ├── components/
-│   │   ├── ui/                    # shadcn-style primitives
-│   │   │   ├── button.tsx
-│   │   │   └── badge.tsx
-│   │   ├── providers/
-│   │   │   └── smooth-scroll-provider.tsx
-│   │   ├── effects/
-│   │   │   ├── preloader.tsx      # cinematic boot sequence (with safety timeout)
-│   │   │   ├── scroll-progress.tsx
-│   │   │   ├── custom-cursor.tsx  # neon dual-ring cursor
-│   │   │   └── mouse-glow.tsx     # page-wide mouse-follow glow
-│   │   ├── shared/
-│   │   │   ├── reveal.tsx         # scroll-triggered reveal
-│   │   │   ├── section-heading.tsx
-│   │   │   ├── animated-counter.tsx
-│   │   │   ├── magnetic.tsx       # magnetic hover wrapper
-│   │   │   └── tilt-card.tsx      # 3D tilt + glare
-│   │   ├── three/
-│   │   │   └── hero-scene.tsx     # R3F canvas: AI core, orbit rings, particles, stars
-│   │   └── sections/
-│   │       ├── navbar.tsx
-│   │       ├── hero.tsx
-│   │       ├── about.tsx
-│   │       ├── skills.tsx         # interactive skill galaxy
-│   │       ├── experience.tsx     # TCS timeline + counters + pipelines
-│   │       ├── projects.tsx       # tilt cards + modal
-│   │       ├── achievements.tsx
-│   │       ├── contact.tsx        # terminal UI + form
-│   │       └── footer.tsx
-│   ├── hooks/
-│   │   ├── use-lenis.ts
-│   │   ├── use-mouse-position.ts
-│   │   ├── use-magnetic.ts
-│   │   └── use-in-view-once.ts
-│   └── lib/
-│       ├── data.ts               # ← single source of truth for ALL content
-│       └── utils.ts              # cn(), lerp(), clamp(), mapRange()
-├── tailwind.config.ts
-├── next.config.mjs
-├── tsconfig.json
-├── components.json               # shadcn config
-└── package.json
-```
-
----
-
-## 🚀 Getting Started
-
-### Install
-
-```bash
-npm install
-```
-
-If you ever hit peer-dependency friction with the 3D libraries:
-
-```bash
-npm install --legacy-peer-deps
-```
-
-### Develop
-
-```bash
+~~~sh
+npm ci
 npm run dev
-# http://localhost:3000
-```
+~~~
 
-### Production build
+## Verification
 
-```bash
+Stop the development server before running a production build in the same directory. The browser tests use the production build on port 3196. Install Chromium once per machine or after updating Playwright.
+
+~~~sh
+npm run lint
+npm run typecheck
 npm run build
-npm run start
-```
+npx playwright install chromium
+npm run test:e2e
+~~~
 
----
+The tests cover responsive layouts, keyboard navigation, project details, résumé download, contact form states, reduced motion, Three.js rendering and automated accessibility checks. They intercept Formspree requests, so the tests never send mail.
 
-## 🎬 Animation & Effects Included
+## Updating the site
 
-- Full-screen **3D hero**: distorted AI core, orbiting energy rings, particle cloud, starfield
-- **Preloader** boot sequence + **scroll progress** bar
-- **Custom neon cursor** + page-wide **mouse-follow glow**
-- **Magnetic buttons** (GSAP) and **3D tilt cards** with moving glare
-- **Scroll-triggered reveals** (Framer Motion) + **Lenis** smooth scrolling
-- **Interactive skill galaxy** with orbiting nodes + hover energy
-- Animated **data pipelines**, floating **code snippets**, and **counters** in the TCS section
-- **Project modal** with spring transitions + tilt cards
-- **Terminal-style contact** form with animated status
-- Full **prefers-reduced-motion** support (disables Lenis + heavy animation)
+- Edit project, profile, education, experience and research data in [src/lib/data.ts](src/lib/data.ts). Omit the demo and GitHub fields when a project has no public links.
+- Each featured project needs a matching WebP cover in [public/projects](public/projects), named after its project ID. The TruthLayer and JobPilot covers use screenshots of the sample workspaces. MoodWave and JARVIS use custom illustrations.
+- Replace [public/resume.pdf](public/resume.pdf) to update the downloadable CV. The public email and telephone number are in the profile data.
+- The existing Formspree destination is configured in [contact.tsx](src/components/sections/contact.tsx). Check the connected inbox if the form owner changes.
+- [layout.tsx](src/app/layout.tsx) uses the portfolio domain from the résumé as the base for social previews. Update it when changing domains. The share image is [opengraph-image.jpg](src/app/opengraph-image.jpg).
 
----
+## Vercel
 
-## ⚡ Performance Notes
+Deploy the repository root with the Next.js preset and the default output directory. The production build command is `npm run build`. The site needs no additional environment variables. Include the lockfile, public artwork, project covers and the local font in the deployment.
 
-- The 3D `Canvas` is **lazy-loaded** (`next/dynamic`, `ssr: false`) into its own chunk - it doesn't block first paint.
-- `dpr` is capped at `1.8` for high-density displays; particle counts are conservative.
-- `optimizePackageImports` enabled for `framer-motion`, `lucide-react`, `drei`.
-- All continuous animations use GPU-friendly `transform` / `opacity`.
-- Orbit positions are rounded to whole pixels to avoid SSR/client hydration mismatches.
+## Artwork and fonts
 
----
+The generic particle portrait uses a resampled version of Dan Ulrich’s Blender Studio Human Base Meshes v1.4.1, Body Male – Realistic, released under CC0 1.0. The cropped bust comes from [Headmap’s Blender mesh](https://github.com/headmap-app/headmap/blob/main/assets/heads/bl_m.glb). See the [source metadata](https://github.com/headmap-app/headmap/blob/main/assets/heads/heads.json) and [license](https://github.com/headmap-app/headmap/blob/main/assets/heads/licenses/Blender_HumanBaseMeshes_LICENSE.txt). The local binary contains 100,700 samples. Each stores three signed 16-bit position components and three signed 8-bit normal components. The shader generates the knot and wave procedurally.
 
-## ☁️ Deploying to Vercel
-
-1. Push this repo to GitHub (or GitLab/Bitbucket).
-2. Go to **vercel.com → Add New → Project** and import the repo.
-3. Framework preset auto-detects **Next.js** - no config needed. Build command `next build`, output handled automatically.
-4. Click **Deploy**. Your site is live on a `*.vercel.app` domain in ~1 minute.
-5. (Optional) Add a custom domain under **Project → Settings → Domains**.
-
-### Or via CLI
-
-```bash
-npm i -g vercel
-vercel          # preview deployment
-vercel --prod   # production deployment
-```
-
-No environment variables are required for the base site.
-
----
-
-Crafted with Next.js, Three.js & a lot of neon. 💫
+Manrope is bundled under the [SIL Open Font License](src/app/fonts/Manrope-LICENSE.txt).

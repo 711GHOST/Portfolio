@@ -1,69 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
+const manrope = localFont({
+  src: "./fonts/manrope.woff2",
+  variable: "--manrope",
+  weight: "200 800",
   display: "swap",
 });
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
+const title = "Shwetanshu Sood · AI Engineer & Full-Stack Developer";
+const description =
+  "Explore Shwetanshu Sood’s work in machine learning, data analysis and full-stack development, from research agents to business reporting tools.";
 
 export const metadata: Metadata = {
-  title: "Shwetanshu Sood - AI Engineer & Full Stack Developer",
-  description:
-    "Portfolio of Shwetanshu Sood - AI Engineer, Machine Learning Engineer, Data Scientist and Full Stack Developer. I build AI systems that feel like the future.",
-  keywords: [
-    "Shwetanshu Sood",
-    "AI Engineer",
-    "Machine Learning",
-    "Data Scientist",
-    "Full Stack Developer",
-    "Deep Learning",
-    "Generative AI",
-    "Portfolio",
-  ],
+  metadataBase: new URL("https://shwetanshuportfolio.vercel.app"),
+  title,
+  description,
   authors: [{ name: "Shwetanshu Sood" }],
-  openGraph: {
-    title: "Shwetanshu Sood - AI Engineer & Full Stack Developer",
-    description: "I build AI systems that feel like the future.",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Shwetanshu Sood - AI Engineer",
-    description: "I build AI systems that feel like the future.",
-  },
+  openGraph: { title, description, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
-
-export const viewport: Viewport = {
-  themeColor: "#050816",
-  width: "device-width",
-  initialScale: 1,
-};
+export const viewport: Viewport = { themeColor: "#f7f8fa" };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
-      <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
-        suppressHydrationWarning
-      >
-        {children}
-      </body>
+    <html lang="en" className={manrope.variable}>
+      <body>{children}</body>
     </html>
   );
 }

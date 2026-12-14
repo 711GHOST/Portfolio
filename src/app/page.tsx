@@ -1,39 +1,28 @@
-import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
-import { Preloader } from "@/components/effects/preloader";
-import { ScrollProgress } from "@/components/effects/scroll-progress";
-import { CustomCursor } from "@/components/effects/custom-cursor";
-import { MouseGlow } from "@/components/effects/mouse-glow";
 import { Navbar } from "@/components/sections/navbar";
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
-import { Skills } from "@/components/sections/skills";
 import { Experience } from "@/components/sections/experience";
 import { Projects } from "@/components/sections/projects";
-import { Achievements } from "@/components/sections/achievements";
+import { Publications } from "@/components/sections/publications";
 import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/sections/footer";
 
 export default function Home() {
   return (
-    <SmoothScrollProvider>
-      <Preloader />
-      <ScrollProgress />
-      <CustomCursor />
-      <MouseGlow />
-
+    <>
+      <a className="skip" href="#content">
+        Skip to content
+      </a>
       <Navbar />
-
-      <main className="relative">
+      <main id="content">
         <Hero />
-        <About />
-        <Skills />
-        <Experience />
         <Projects />
-        <Achievements />
+        <About />
+        <Experience />
+        <Publications />
         <Contact />
       </main>
-
       <Footer />
-    </SmoothScrollProvider>
+    </>
   );
 }
